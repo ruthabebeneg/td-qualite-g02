@@ -58,3 +58,19 @@ docker.exe exec dq_s6_candidat printenv MARIADB_ROOT_PASSWORD |
     exec python /tmp/s6-controle/pipelines/s6_candidat.py
   '
 ```
+
+## Certification et publication du 19 décembre 2026
+
+Iliana a appliqué la [validation D-32](../reports/S6_VALIDATION_DATA_OWNER.json) sur l’instance opérationnelle `dq_mariadb`. Les 74 mesures recalculées correspondent au rapport approuvé. Le [certificat S6-ce8552482dd0fc1c2eaeb32914a](../reports/S6_certificat_final.json) lie le lot, la configuration, les empreintes Gold et historique et les 59 contrôles bloquants conformes. Sa décision SQL est **GO**.
+
+Le [journal de la publication af10adca115446149972656ab5afbd4d](../reports/S6_publication_reelle.json) contient les empreintes des trois tables avant chargement et les deux rapprochements RQ-025. Le chargement de `crm_cible` a été validé en une transaction. La relecture après commit a donné les résultats suivants.
+
+| Table CRM | Lignes | Écarts RQ-025 avant / après commit | Mesure SQL |
+|---|---:|---:|---:|
+| `client` | 120 822 | 0 / 0 | 687 |
+| `contrat` | 96 054 | 0 / 0 | 688 |
+| `sinistre` | 89 054 | 0 / 0 | 689 |
+
+Les trois contrôles de relations en cible donnent zéro orphelin. Une requête complémentaire après commit a croisé les CLI refusés du registre avec les rattachements de référence et les tables publiées. Aucun des 119 CLI refusés, de leurs 128 identifiants source, des 105 contrats et des 102 sinistres exclus ne se retrouve dans le CRM.
+
+Le [traitement de publication](../pipelines/s6_publication.py) utilise la connexion opérationnelle de `runtime_config.py` et lit la copie approuvée avec `S6_CANDIDAT_HOST` et `S6_CANDIDAT_PASSWORD`. Le rejeu d’une publication enregistrée vérifie de nouveau le contenu de la cible. La sauvegarde SQL de Gold, de la qualité et du CRM S5 prise avant cette opération est conservée localement dans `etats/`.

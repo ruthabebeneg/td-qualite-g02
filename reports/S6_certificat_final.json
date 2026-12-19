@@ -1,0 +1,1517 @@
+{
+  "certificat_id": "S6-ce8552482dd0fc1c2eaeb32914a",
+  "preuve_sha256": "226db68fa420a51398711e23c516e228ddaccd54d63c0a64cb1b91b719c538eb",
+  "batch_id": "L-2026-10-01",
+  "decision": "GO",
+  "decision_sql": {
+    "nb_attendues": 59,
+    "nb_testees": "59",
+    "nb_conformes": "59",
+    "decision": "GO"
+  },
+  "synthetique": false,
+  "motifs": [],
+  "gold": {
+    "batch_id": "L-2026-10-01",
+    "tables": {
+      "client_unique": {
+        "lignes": 120822,
+        "sha256": "cc1a3392839180190ddda888e7adb948255ad35149eb7b7dcbb5a14bd79d3a41",
+        "colonnes": [
+          "cli_id",
+          "nom_reference",
+          "date_naissance",
+          "cp",
+          "ville",
+          "pays_iso",
+          "telephone",
+          "email",
+          "nb_identifiants_source",
+          "statut_client",
+          "_batch_id",
+          "nature_personne",
+          "motif_revue"
+        ]
+      },
+      "contrat_certifie": {
+        "lignes": 96054,
+        "sha256": "31e6926fc21e0e2c2aaa6c5afb8e1b75ede7fd4a77621b3286abb5a35fe3d87c",
+        "colonnes": [
+          "contrat_id",
+          "cli_souscripteur",
+          "cli_assure",
+          "code_type",
+          "date_debut",
+          "date_fin",
+          "duree_garantie_mois",
+          "prime_annuelle",
+          "date_derniere_cotisation",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      },
+      "sinistre_certifie": {
+        "lignes": 89054,
+        "sha256": "f237d604926fc4bbe4f2415fe361a659fcc47d2ba5d7bd7ea0cf45dbb6e47f7a",
+        "colonnes": [
+          "sinistre_id",
+          "contrat_id",
+          "date_survenance",
+          "date_declaration",
+          "type_sinistre",
+          "montant_estime",
+          "adresse_sinistre",
+          "cp_sinistre",
+          "ville_sinistre",
+          "id_ban",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      }
+    },
+    "sha256": "ae728f3b5b413d683c79b0cbf52de98caf4301224ccb69704bd4de6222ec2c62"
+  },
+  "history_sha256": "f3263dbb26eecb52141dfc9c79348347fe5e90aec40dc6722831bf656ad6656b",
+  "catalogue_sha256": "456238a5247a9dfd72ba8c31acdf1f2bcd73ab04715c0d302ff099ca6122daac",
+  "manifeste": {
+    "batch_id": "L-2026-10-01",
+    "configuration_sha256": "124bb27a7e5eb16a9f6288ebf4b7b8671175e059e34243871aab85c5f26f0b8c",
+    "etat": "ACCEPTE_OWNER_S6",
+    "accepte": 1,
+    "modifie_le": "2026-12-19 15:05:01"
+  },
+  "politique_sha256": "a9f26cd2bd3c819bfd3e818333e815e29193fe4d2572db107d966dbb8e3a606f",
+  "attestation_controles": {
+    "synthetique": false,
+    "batch_id": "L-2026-10-01",
+    "schema_gold": "gold",
+    "schema_dq": "dq",
+    "gold_sha256": "ae728f3b5b413d683c79b0cbf52de98caf4301224ccb69704bd4de6222ec2c62",
+    "history_sha256": "f3263dbb26eecb52141dfc9c79348347fe5e90aec40dc6722831bf656ad6656b",
+    "configuration": {
+      "batch_id": "L-2026-10-01",
+      "configuration_sha256": "124bb27a7e5eb16a9f6288ebf4b7b8671175e059e34243871aab85c5f26f0b8c",
+      "etat": "ACCEPTE_OWNER_S6",
+      "accepte": 1,
+      "modifie_le": "2026-12-19 15:05:01"
+    },
+    "catalogue_sha256": "456238a5247a9dfd72ba8c31acdf1f2bcd73ab04715c0d302ff099ca6122daac",
+    "politique_sha256": "a9f26cd2bd3c819bfd3e818333e815e29193fe4d2572db107d966dbb8e3a606f",
+    "contenu_controles_sha256": "b8334da4b0a5349f4c33a6b6d80e1d743445de972c0cb5ef2bbd05028848ac53",
+    "scopes_sha256": "6e7a7d0d68745d9f7ebf979fd817e0d79dabf22b4cfb586d662f1eaae7cf382a",
+    "mesures_executees": [
+      {
+        "scope": {
+          "rule_id": "RQ-001",
+          "couche": "SILVER",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 98600,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-002",
+          "couche": "GOLD",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 90226,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-007",
+          "couche": "SILVER",
+          "table_logique": "client_crm",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 99556,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-007",
+          "couche": "SILVER",
+          "table_logique": "client_cif",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 40000,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-009",
+          "couche": "SILVER",
+          "table_logique": "client_crm",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 99556,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-010",
+          "couche": "SILVER",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 98600,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-011",
+          "couche": "GOLD",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 96054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-012",
+          "couche": "GOLD",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 96054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-013",
+          "couche": "GOLD",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 57378,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-014",
+          "couche": "SILVER",
+          "table_logique": "sinistre",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 92003,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-015",
+          "couche": "GOLD",
+          "table_logique": "client_unique",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 44863,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-017",
+          "couche": "GOLD",
+          "table_logique": "sinistre_garantie",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 89054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-017",
+          "couche": "GOLD",
+          "table_logique": "sinistre_relation",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 89054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-018",
+          "couche": "GOLD",
+          "table_logique": "v_client_actif",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 3,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-018",
+          "couche": "GOLD",
+          "table_logique": "statut_client_actif",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 120822,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-019",
+          "couche": "GOLD",
+          "table_logique": "identites_PP",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 117890,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-019",
+          "couche": "GOLD",
+          "table_logique": "identites_PM",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 4059,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-019",
+          "couche": "GOLD",
+          "table_logique": "signature_nom_cp_naissance_tel",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 104537,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-019",
+          "couche": "GOLD",
+          "table_logique": "signature_nom_email",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 92423,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-020",
+          "couche": "SILVER",
+          "table_logique": "client_crm",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 99556,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-020",
+          "couche": "SILVER",
+          "table_logique": "client_cif",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 40000,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-020",
+          "couche": "SILVER",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 98600,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-020",
+          "couche": "SILVER",
+          "table_logique": "sinistre",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 92003,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-021",
+          "couche": "BRONZE",
+          "table_logique": "crm_client",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-021",
+          "couche": "BRONZE",
+          "table_logique": "crm_contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-021",
+          "couche": "BRONZE",
+          "table_logique": "crm_sinistre",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-021",
+          "couche": "BRONZE",
+          "table_logique": "crm_type_contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-021",
+          "couche": "BRONZE",
+          "table_logique": "cif_clients",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-021",
+          "couche": "BRONZE",
+          "table_logique": "cif_compte",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-021",
+          "couche": "BRONZE",
+          "table_logique": "cif_pays",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-022",
+          "couche": "BRONZE",
+          "table_logique": "crm_client",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 100000,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-022",
+          "couche": "BRONZE",
+          "table_logique": "crm_contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 100000,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-022",
+          "couche": "BRONZE",
+          "table_logique": "crm_sinistre",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 100000,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-022",
+          "couche": "BRONZE",
+          "table_logique": "crm_type_contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 12,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-022",
+          "couche": "BRONZE",
+          "table_logique": "cif_clients",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 40000,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-022",
+          "couche": "BRONZE",
+          "table_logique": "cif_compte",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 45000,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-022",
+          "couche": "BRONZE",
+          "table_logique": "cif_pays",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 250,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "SILVER",
+          "table_logique": "client_crm",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 99556,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "SILVER",
+          "table_logique": "client_cif",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 40000,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "SILVER",
+          "table_logique": "contrat_crm",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 98600,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "SILVER",
+          "table_logique": "sinistre_crm",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 92003,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-024",
+          "couche": "SILVER",
+          "table_logique": "client (crm)",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-024",
+          "couche": "SILVER",
+          "table_logique": "client (cif)",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-024",
+          "couche": "SILVER",
+          "table_logique": "contrat (crm)",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-024",
+          "couche": "SILVER",
+          "table_logique": "sinistre (crm)",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 1,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "GOLD",
+          "table_logique": "xref_crm",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 99464,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "GOLD",
+          "table_logique": "xref_cif",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 39964,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "GOLD",
+          "table_logique": "contrat_certifie",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 96054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "GOLD",
+          "table_logique": "sinistre_certifie",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 89054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "GOLD",
+          "table_logique": "client_unique",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 120822,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-023",
+          "couche": "GOLD",
+          "table_logique": "silver_xref_gold",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 139556,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-007",
+          "couche": "GOLD",
+          "table_logique": "client_unique",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 120822,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-009",
+          "couche": "GOLD",
+          "table_logique": "client_unique",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 120822,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-020",
+          "couche": "GOLD",
+          "table_logique": "client_unique",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 120822,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-001",
+          "couche": "GOLD",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 96054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-010",
+          "couche": "GOLD",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 96054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-020",
+          "couche": "GOLD",
+          "table_logique": "contrat",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 96054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-014",
+          "couche": "GOLD",
+          "table_logique": "sinistre",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 89054,
+        "nb_echecs": 0
+      },
+      {
+        "scope": {
+          "rule_id": "RQ-020",
+          "couche": "GOLD",
+          "table_logique": "sinistre",
+          "seuil_min": "100.00"
+        },
+        "nb_testees": 89054,
+        "nb_echecs": 0
+      }
+    ],
+    "rapport_S6_sha256": "18ab5a07ebb461dc85dd56fd42d5c7733a4686e85d338c3311cc336e7306a303"
+  },
+  "provenance_mesures": "CONTROLES_EXECUTES_LIES",
+  "integrite_gold": {
+    "souscripteur": 0,
+    "assure": 0,
+    "contrat_sinistre": 0
+  },
+  "couverture": [
+    {
+      "rule_id": "RQ-001",
+      "couche": "SILVER",
+      "table_logique": "contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 649,
+      "nb_testees": 98600,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-002",
+      "couche": "GOLD",
+      "table_logique": "contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 668,
+      "nb_testees": 90226,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-007",
+      "couche": "SILVER",
+      "table_logique": "client_crm",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 631,
+      "nb_testees": 99556,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-007",
+      "couche": "SILVER",
+      "table_logique": "client_cif",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 638,
+      "nb_testees": 40000,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-009",
+      "couche": "SILVER",
+      "table_logique": "client_crm",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 633,
+      "nb_testees": 99556,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-010",
+      "couche": "SILVER",
+      "table_logique": "contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 650,
+      "nb_testees": 98600,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-011",
+      "couche": "GOLD",
+      "table_logique": "contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 669,
+      "nb_testees": 96054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-012",
+      "couche": "GOLD",
+      "table_logique": "contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 670,
+      "nb_testees": 96054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-013",
+      "couche": "GOLD",
+      "table_logique": "contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 671,
+      "nb_testees": 57378,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-014",
+      "couche": "SILVER",
+      "table_logique": "sinistre",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 661,
+      "nb_testees": 92003,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-015",
+      "couche": "GOLD",
+      "table_logique": "client_unique",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 674,
+      "nb_testees": 44863,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-017",
+      "couche": "GOLD",
+      "table_logique": "sinistre_garantie",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 673,
+      "nb_testees": 89054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-017",
+      "couche": "GOLD",
+      "table_logique": "sinistre_relation",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 672,
+      "nb_testees": 89054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-018",
+      "couche": "GOLD",
+      "table_logique": "v_client_actif",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 686,
+      "nb_testees": 3,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-018",
+      "couche": "GOLD",
+      "table_logique": "statut_client_actif",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 676,
+      "nb_testees": 120822,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-019",
+      "couche": "GOLD",
+      "table_logique": "identites_PP",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 664,
+      "nb_testees": 117890,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-019",
+      "couche": "GOLD",
+      "table_logique": "identites_PM",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 665,
+      "nb_testees": 4059,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-019",
+      "couche": "GOLD",
+      "table_logique": "signature_nom_cp_naissance_tel",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 666,
+      "nb_testees": 104537,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-019",
+      "couche": "GOLD",
+      "table_logique": "signature_nom_email",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 667,
+      "nb_testees": 92423,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-020",
+      "couche": "SILVER",
+      "table_logique": "client_crm",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 634,
+      "nb_testees": 99556,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-020",
+      "couche": "SILVER",
+      "table_logique": "client_cif",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 640,
+      "nb_testees": 40000,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-020",
+      "couche": "SILVER",
+      "table_logique": "contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 651,
+      "nb_testees": 98600,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-020",
+      "couche": "SILVER",
+      "table_logique": "sinistre",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 652,
+      "nb_testees": 92003,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-021",
+      "couche": "BRONZE",
+      "table_logique": "crm_client",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 613,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-021",
+      "couche": "BRONZE",
+      "table_logique": "crm_contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 615,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-021",
+      "couche": "BRONZE",
+      "table_logique": "crm_sinistre",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 617,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-021",
+      "couche": "BRONZE",
+      "table_logique": "crm_type_contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 619,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-021",
+      "couche": "BRONZE",
+      "table_logique": "cif_clients",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 621,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-021",
+      "couche": "BRONZE",
+      "table_logique": "cif_compte",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 623,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-021",
+      "couche": "BRONZE",
+      "table_logique": "cif_pays",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 625,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-022",
+      "couche": "BRONZE",
+      "table_logique": "crm_client",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 614,
+      "nb_testees": 100000,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-022",
+      "couche": "BRONZE",
+      "table_logique": "crm_contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 616,
+      "nb_testees": 100000,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-022",
+      "couche": "BRONZE",
+      "table_logique": "crm_sinistre",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 618,
+      "nb_testees": 100000,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-022",
+      "couche": "BRONZE",
+      "table_logique": "crm_type_contrat",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 620,
+      "nb_testees": 12,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-022",
+      "couche": "BRONZE",
+      "table_logique": "cif_clients",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 622,
+      "nb_testees": 40000,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-022",
+      "couche": "BRONZE",
+      "table_logique": "cif_compte",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 624,
+      "nb_testees": 45000,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-022",
+      "couche": "BRONZE",
+      "table_logique": "cif_pays",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 626,
+      "nb_testees": 250,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "SILVER",
+      "table_logique": "client_crm",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 653,
+      "nb_testees": 99556,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "SILVER",
+      "table_logique": "client_cif",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 655,
+      "nb_testees": 40000,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "SILVER",
+      "table_logique": "contrat_crm",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 657,
+      "nb_testees": 98600,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "SILVER",
+      "table_logique": "sinistre_crm",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 659,
+      "nb_testees": 92003,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-024",
+      "couche": "SILVER",
+      "table_logique": "client (crm)",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 654,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-024",
+      "couche": "SILVER",
+      "table_logique": "client (cif)",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 656,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-024",
+      "couche": "SILVER",
+      "table_logique": "contrat (crm)",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 658,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-024",
+      "couche": "SILVER",
+      "table_logique": "sinistre (crm)",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 660,
+      "nb_testees": 1,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "GOLD",
+      "table_logique": "xref_crm",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 680,
+      "nb_testees": 99464,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "GOLD",
+      "table_logique": "xref_cif",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 681,
+      "nb_testees": 39964,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "GOLD",
+      "table_logique": "contrat_certifie",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 682,
+      "nb_testees": 96054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "GOLD",
+      "table_logique": "sinistre_certifie",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 683,
+      "nb_testees": 89054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "GOLD",
+      "table_logique": "client_unique",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 684,
+      "nb_testees": 120822,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-023",
+      "couche": "GOLD",
+      "table_logique": "silver_xref_gold",
+      "seuil_min": "100.00",
+      "etat": "CONFORME",
+      "conforme": true,
+      "mesure_id": 679,
+      "nb_testees": 139556,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-007",
+      "couche": "GOLD",
+      "table_logique": "client_unique",
+      "conforme": true,
+      "etat": "CONFORME",
+      "mesure_id": 645,
+      "nb_testees": 120822,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-009",
+      "couche": "GOLD",
+      "table_logique": "client_unique",
+      "conforme": true,
+      "etat": "CONFORME",
+      "mesure_id": 647,
+      "nb_testees": 120822,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-020",
+      "couche": "GOLD",
+      "table_logique": "client_unique",
+      "conforme": true,
+      "etat": "CONFORME",
+      "mesure_id": 648,
+      "nb_testees": 120822,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-001",
+      "couche": "GOLD",
+      "table_logique": "contrat",
+      "conforme": true,
+      "etat": "CONFORME",
+      "mesure_id": 677,
+      "nb_testees": 96054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-010",
+      "couche": "GOLD",
+      "table_logique": "contrat",
+      "conforme": true,
+      "etat": "CONFORME",
+      "mesure_id": 678,
+      "nb_testees": 96054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-020",
+      "couche": "GOLD",
+      "table_logique": "contrat",
+      "conforme": true,
+      "etat": "CONFORME",
+      "mesure_id": 685,
+      "nb_testees": 96054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-014",
+      "couche": "GOLD",
+      "table_logique": "sinistre",
+      "conforme": true,
+      "etat": "CONFORME",
+      "mesure_id": 662,
+      "nb_testees": 89054,
+      "nb_echecs": 0
+    },
+    {
+      "rule_id": "RQ-020",
+      "couche": "GOLD",
+      "table_logique": "sinistre",
+      "conforme": true,
+      "etat": "CONFORME",
+      "mesure_id": 663,
+      "nb_testees": 89054,
+      "nb_echecs": 0
+    }
+  ],
+  "avertissements": [
+    {
+      "id": 230,
+      "batch_id": "L-2026-10-01",
+      "couche": "BRONZE",
+      "rule_id": "RQ-003",
+      "table_cible": "S4_client_crm",
+      "nb_testees": 49978,
+      "nb_echecs": 5995,
+      "taux_conformite": "88.005",
+      "mesure_le": "2026-11-08 13:14:59",
+      "dimension": "Complétude",
+      "porte": "S",
+      "severite": "AVERTISSEMENT",
+      "seuil_min": "98.00",
+      "table_logique": "client_crm"
+    },
+    {
+      "id": 231,
+      "batch_id": "L-2026-10-01",
+      "couche": "BRONZE",
+      "rule_id": "RQ-004",
+      "table_cible": "S4_client_crm",
+      "nb_testees": 92146,
+      "nb_echecs": 25982,
+      "taux_conformite": "71.803",
+      "mesure_le": "2026-11-08 13:14:59",
+      "dimension": "Validité format",
+      "porte": "S",
+      "severite": "AVERTISSEMENT",
+      "seuil_min": "98.00",
+      "table_logique": "client_crm"
+    },
+    {
+      "id": 233,
+      "batch_id": "L-2026-10-01",
+      "couche": "BRONZE",
+      "rule_id": "RQ-006",
+      "table_cible": "S4_client_crm",
+      "nb_testees": 98037,
+      "nb_echecs": 2191,
+      "taux_conformite": "97.765",
+      "mesure_le": "2026-11-08 13:14:59",
+      "dimension": "Exactitude",
+      "porte": "S",
+      "severite": "AVERTISSEMENT",
+      "seuil_min": "98.00",
+      "table_logique": "client_crm"
+    },
+    {
+      "id": 627,
+      "batch_id": "L-2026-10-01",
+      "couche": "SILVER",
+      "rule_id": "RQ-003",
+      "table_cible": "client_crm",
+      "nb_testees": 50293,
+      "nb_echecs": 6010,
+      "taux_conformite": "88.050",
+      "mesure_le": "2026-12-19 14:53:01",
+      "dimension": "Complétude",
+      "porte": "S",
+      "severite": "AVERTISSEMENT",
+      "seuil_min": "98.00",
+      "table_logique": "client_crm"
+    },
+    {
+      "id": 641,
+      "batch_id": "L-2026-10-01",
+      "couche": "GOLD",
+      "rule_id": "RQ-003",
+      "table_cible": "client_unique",
+      "nb_testees": 48396,
+      "nb_echecs": 5194,
+      "taux_conformite": "89.268",
+      "mesure_le": "2026-12-19 14:53:01",
+      "dimension": "Complétude",
+      "porte": "S",
+      "severite": "AVERTISSEMENT",
+      "seuil_min": "98.00",
+      "table_logique": "client_unique"
+    },
+    {
+      "id": 675,
+      "batch_id": "L-2026-10-01",
+      "couche": "GOLD",
+      "rule_id": "RQ-016",
+      "table_cible": "client_unique",
+      "nb_testees": 48396,
+      "nb_echecs": 1557,
+      "taux_conformite": "96.783",
+      "mesure_le": "2026-12-19 14:53:01",
+      "dimension": "Cohérence de statut",
+      "porte": "G",
+      "severite": "AVERTISSEMENT",
+      "seuil_min": "98.00",
+      "table_logique": "client_unique"
+    },
+    {
+      "id": 314,
+      "batch_id": "L-2026-10-01",
+      "couche": "SILVER",
+      "rule_id": "RQ-016",
+      "table_cible": "S4_client_crm",
+      "nb_testees": 50293,
+      "nb_echecs": 1184,
+      "taux_conformite": "97.646",
+      "mesure_le": "2026-11-08 13:14:59",
+      "dimension": "Cohérence de statut",
+      "porte": "G",
+      "severite": "AVERTISSEMENT",
+      "seuil_min": "98.00",
+      "table_logique": "client_crm"
+    }
+  ],
+  "owner": {
+    "batch_id": "L-2026-10-01",
+    "configuration_sha256": "124bb27a7e5eb16a9f6288ebf4b7b8671175e059e34243871aab85c5f26f0b8c",
+    "empreinte_gold": "ae728f3b5b413d683c79b0cbf52de98caf4301224ccb69704bd4de6222ec2c62",
+    "historique_sha256": "f3263dbb26eecb52141dfc9c79348347fe5e90aec40dc6722831bf656ad6656b",
+    "xref_sha256": "7e81df597e977619d8ee8a0adb49524baa6890a1dd6588ca759df0f6e5d1dd39",
+    "registre_sha256": "55af34f7e7fd6d9c75e2452fd370d204d2ba22c7f726526c4224a09cdb1167be",
+    "rapport_controle": "reports/S6_controle_candidat.json",
+    "rapport_controle_sha256": "18ab5a07ebb461dc85dd56fd42d5c7733a4686e85d338c3311cc336e7306a303",
+    "decision": "ACCEPTE",
+    "role_decideur": "Data Owner",
+    "decideur": "Data Owner G02",
+    "date_decision": "2026-12-19",
+    "signature": "D-32 — décision du rôle Data Owner consignée via Codex à la demande de l’utilisateur",
+    "justification": "Les 59 contrôles bloquants atteignent 100 %. Les 20 collisions résiduelles correspondent exactement aux séparations D-29. Les sources et dépendances des 119 CLI refusés sont absentes du candidat.",
+    "decisions_journal": [
+      "D-28",
+      "D-29",
+      "D-30",
+      "D-31",
+      "D-32"
+    ],
+    "portee": "GO métier pour la certification du contenu S6 identifié par ses empreintes. La publication transactionnelle exige son propre certificat GO. Vérifier RQ-025 après copie avant commit, puis après commit.",
+    "volumes_gold": {
+      "client_unique": 120822,
+      "contrat_certifie": 96054,
+      "sinistre_certifie": 89054
+    },
+    "quarantaine": {
+      "dossiers": 59,
+      "cli": 119,
+      "identifiants_source": 128,
+      "contrats": 105,
+      "sinistres": 102
+    },
+    "reserves": [
+      "Les 23 consolidations historiques restent en revue, dont 8 à réexaminer selon le Steward.",
+      "RQ-003 et RQ-016 restent sous leur cible de 98 %. Le Steward poursuit le suivi des contacts et des statuts."
+    ]
+  },
+  "schema_gold": "gold",
+  "schema_dq": "dq",
+  "mapping": [
+    [
+      "client_unique",
+      "client"
+    ],
+    [
+      "contrat_certifie",
+      "contrat"
+    ],
+    [
+      "sinistre_certifie",
+      "sinistre"
+    ]
+  ]
+}

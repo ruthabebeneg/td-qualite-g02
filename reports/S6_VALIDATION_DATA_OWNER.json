@@ -1,0 +1,40 @@
+{
+  "batch_id": "L-2026-10-01",
+  "configuration_sha256": "124bb27a7e5eb16a9f6288ebf4b7b8671175e059e34243871aab85c5f26f0b8c",
+  "empreinte_gold": "ae728f3b5b413d683c79b0cbf52de98caf4301224ccb69704bd4de6222ec2c62",
+  "historique_sha256": "f3263dbb26eecb52141dfc9c79348347fe5e90aec40dc6722831bf656ad6656b",
+  "xref_sha256": "7e81df597e977619d8ee8a0adb49524baa6890a1dd6588ca759df0f6e5d1dd39",
+  "registre_sha256": "55af34f7e7fd6d9c75e2452fd370d204d2ba22c7f726526c4224a09cdb1167be",
+  "rapport_controle": "reports/S6_controle_candidat.json",
+  "rapport_controle_sha256": "18ab5a07ebb461dc85dd56fd42d5c7733a4686e85d338c3311cc336e7306a303",
+  "decision": "ACCEPTE",
+  "role_decideur": "Data Owner",
+  "decideur": "Data Owner G02",
+  "date_decision": "2026-12-19",
+  "signature": "D-32 — décision du rôle Data Owner consignée via Codex à la demande de l’utilisateur",
+  "justification": "Les 59 contrôles bloquants atteignent 100 %. Les 20 collisions résiduelles correspondent exactement aux séparations D-29. Les sources et dépendances des 119 CLI refusés sont absentes du candidat.",
+  "decisions_journal": [
+    "D-28",
+    "D-29",
+    "D-30",
+    "D-31",
+    "D-32"
+  ],
+  "portee": "GO métier pour la certification du contenu S6 identifié par ses empreintes. La publication transactionnelle exige son propre certificat GO. Vérifier RQ-025 après copie avant commit, puis après commit.",
+  "volumes_gold": {
+    "client_unique": 120822,
+    "contrat_certifie": 96054,
+    "sinistre_certifie": 89054
+  },
+  "quarantaine": {
+    "dossiers": 59,
+    "cli": 119,
+    "identifiants_source": 128,
+    "contrats": 105,
+    "sinistres": 102
+  },
+  "reserves": [
+    "Les 23 consolidations historiques restent en revue, dont 8 à réexaminer selon le Steward.",
+    "RQ-003 et RQ-016 restent sous leur cible de 98 %. Le Steward poursuit le suivi des contacts et des statuts."
+  ]
+}
