@@ -61,3 +61,14 @@ Data Owner : Ruth. Le Steward Firdaouss suit les réserves ; Iliana réalise les
 | Garder les exclusions lors des contrôles et vérifier tout nouveau contenu avant publication | Iliana, ingénieure qualité | Avant toute réintégration ou extension |
 
 Ces actions sont reprises du [dossier de décision](DOSSIER_GO_NOGO.md). Leur présence dans le journal ne signifie pas qu’elles ont été réalisées. Les téléphones absents et les statuts A_REVOIR restent également à traiter avec le métier.
+
+## 5. Instruction des réserves RQ-019 : 19/12/2026
+
+Le Data Steward Firdaouss a instruit les 377 CLI exclus et les 23 consolidations. Il s'agit de propositions : aucune décision n'est enregistrée tant que Ruth, Data Owner, n'a pas rempli `preuves/S6_dossier_identites_Ruth.csv`. Rien n'a été modifié dans Gold, le CRM ou le certificat. Preuves : [S6_data_steward_instruction.md](S6_data_steward_instruction.md), `../reports/S6_steward_instruction.json`.
+
+| N° | Proposition du Steward | Volume | Décision Data Owner |
+|---|---|---|---|
+| P-S6-01 | Fusionner les identités prouvées : même identité, CP et adresse, contact valide partagé | 109 dossiers, 218 CLI | En attente |
+| P-S6-02 | Séparer les homonymes prouvés et les enregistrer comme personnes distinctes pour RQ-019 | 22 dossiers, 45 CLI | En attente |
+| P-S6-03 | Maintenir en quarantaine les cas sans preuve suffisante et demander une pièce à la source | 57 dossiers, 114 CLI | En attente |
+| P-S6-04 | Confirmer 15 consolidations ; garder 8 consolidations sous réserve jusqu'à une pièce | 23 consolidations | En attente |
