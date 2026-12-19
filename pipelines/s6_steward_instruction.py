@@ -122,6 +122,13 @@ def recommander_consolidation(p):
 
 
 def main():
+    f_csv = os.path.join(PREUVES, "S6_dossier_identites_Ruth.csv")
+    if os.path.exists(f_csv):
+        with open(f_csv, encoding="utf-8-sig", newline="") as f:
+            for ligne in csv.DictReader(f, delimiter=";"):
+                if (ligne["decision_owner"] != "EN_ATTENTE"
+                        or ligne["date_decision"] or ligne["commentaire_owner"]):
+                    raise SystemExit("Registre Owner renseigné. Rejouer dans un autre dossier de sortie.")
     f_res = os.path.join(REP, "S4_RQ019_resolution.json")
     f_sig = unique("S4_steward_signatures_*.json")
     f_pai = unique("S4_steward_paires_*.json")
@@ -279,7 +286,6 @@ def main():
     colonnes = ["id", "famille", "cli", "cli_survivant", "sources", "signatures", "recommandation", "libelle", "motif",
                 "concordances", "conflits", "contacts_valides_partages", "score_max",
                 "decision_owner", "date_decision", "commentaire_owner"]
-    f_csv = os.path.join(PREUVES, "S6_dossier_identites_Ruth.csv")
     ordre = {"A_ARBITRER": 0, "CONSOLIDATION_A_ARBITRER": 0, "SEPARATION_PROPOSEE": 1,
              "FUSION_PROPOSEE": 2, "CONSOLIDATION_CONFIRMEE": 3}
     with open(f_csv, "w", encoding="utf-8-sig", newline="") as f:

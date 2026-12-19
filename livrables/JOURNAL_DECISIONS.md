@@ -64,11 +64,21 @@ Ces actions sont reprises du [dossier de décision](DOSSIER_GO_NOGO.md). Leur pr
 
 ## 5. Instruction des réserves RQ-019 : 19/12/2026
 
-Le Data Steward Firdaouss a instruit les 377 CLI exclus et les 23 consolidations. Il s'agit de propositions : aucune décision n'est enregistrée tant que Ruth, Data Owner, n'a pas rempli `preuves/S6_dossier_identites_Ruth.csv`. Rien n'a été modifié dans Gold, le CRM ou le certificat. Preuves : [S6_data_steward_instruction.md](S6_data_steward_instruction.md), `../reports/S6_steward_instruction.json`.
+Le Data Steward Firdaouss a instruit les 377 CLI exclus et les 23 consolidations. Les recommandations initiales figurent dans [l’instruction S6](S6_data_steward_instruction.md). Les décisions datées de Ruth pour les 188 dossiers des 377 CLI figurent dans le [registre d’arbitrage](preuves/S6_dossier_identites_Ruth.csv). Chaque ligne conserve la recommandation initiale, les sources et le motif de la décision.
 
-| N° | Proposition du Steward | Volume | Décision Data Owner |
-|---|---|---|---|
-| P-S6-01 | Fusionner les identités prouvées : même identité, CP et adresse, contact valide partagé | 109 dossiers, 218 CLI | En attente |
-| P-S6-02 | Séparer les homonymes prouvés et les enregistrer comme personnes distinctes pour RQ-019 | 22 dossiers, 45 CLI | En attente |
-| P-S6-03 | Maintenir en quarantaine les cas sans preuve suffisante et demander une pièce à la source | 57 dossiers, 114 CLI | En attente |
-| P-S6-04 | Confirmer 15 consolidations ; garder 8 consolidations sous réserve jusqu'à une pièce | 23 consolidations | En attente |
+| Décision du 19/12/2026 | Proposition | Arbitrage de Ruth, Data Owner |
+|---|---|---|
+| D-28 | P-S6-01, fusion | Accepter les 109 fusions (218 CLI avant fusion). Conserver le lien aux sources et appliquer D-15 pour les valeurs survivantes. |
+| D-29 | P-S6-02, séparation | Accepter 20 séparations (40 CLI). Enregistrer les seules paires inter-CLI approuvées pour ce lot et ces signatures. Refuser la réintégration de Q-012 et Q-033 (5 CLI). |
+| D-30 | P-S6-03, preuves insuffisantes | Refuser la réintégration des 57 dossiers signalés (114 CLI). Avec les deux refus D-29, garder les 59 dossiers (119 CLI) et leurs dépendances en quarantaine. Firdaouss demande la pièce indiquée par dossier, puis Ruth statue à nouveau sur preuve. |
+| D-31 | Périmètre du prochain contrôle | GO métier pour préparer un candidat avec les 129 dossiers acceptés (258 CLI avant fusion). La publication de ce nouveau contenu requiert les contrôles et le certificat prévus par D-22, D-23 et D-25. |
+
+**Deux séparations restent indécidables.** Pour Q-012, les deux fiches de personne morale concordent sur l’identité normalisée, le CP et l’adresse. Le pays et le courriel divergent. Ruth demande un identifiant légal vérifié par fiche. Pour Q-033, le conflit global entre trois CLI masque une paire concordante sur l’identité, la naissance, le CP et l’adresse (`cif:K739038` et `crm:A-24283`). Les trois CLI restent ensemble en quarantaine jusqu’à vérification de cette paire. [Faits S4 par source et CLI](../reports/S4_steward_faits_identites_10861a0866494923409436de8abd36f8b743e174e172b996bd44356d7aace96a.json)
+
+La proposition P-S6-04 concerne 23 consolidations déjà publiées. Leur revue Owner reste ouverte, dont 8 à réexaminer selon le Steward. Elles sont comptées séparément des 377 exclusions.
+
+### Consigne à Iliana pour le prochain contrôle
+
+1. Construire le candidat à partir des lignes `exclus_377` marquées `ACCEPTE` pour ce lot. Vérifier la répartition des 377 CLI entre 258 admissibles et 119 exclus, sans recouvrement. Vérifier zéro source issue des 119 CLI dans le candidat, y compris via un CLI survivant, et zéro contrat ou sinistre dépendant de ces exclusions. Ventiler les 337 contrats et 332 sinistres initialement exclus d’après leurs rattachements réels et conserver les autres motifs de rejet.
+2. Remesurer RQ-019 sur les quatre populations Gold. Tracer les paires distinctes approuvées par D-29 et bloquer toute collision résiduelle inexpliquée. Remesurer RQ-023 (traçabilité des lignes aux sources Bronze) et RQ-024 (conservation Bronze = Silver + rejets). Enregistrer par règle et population les volumes testés, échecs et taux avec le lot, la configuration et les empreintes du candidat.
+3. Vérifier tous les contrôles bloquants à 100 % et soumettre le nouveau contenu à l’approbation Owner pour son propre certificat. À la publication, vérifier RQ-025 entre Gold et CRM après copie dans la transaction, puis après commit. Le certificat S5 couvre le contenu publié le 12/11/2026.

@@ -72,6 +72,20 @@ class Livrable(unittest.TestCase):
         self.assertFalse(self.d['publication_modifiee'])
         self.assertTrue(all(x['decision_owner'] == 'EN_ATTENTE' for x in self.d['dossiers']))
 
+    def test_rejeu_preserve_arbitrage_owner(self):
+        with tempfile.TemporaryDirectory() as sortie:
+            registre = Path(sortie) / 'livrables/preuves/S6_dossier_identites_Ruth.csv'
+            registre.parent.mkdir(parents=True)
+            contenu = 'decision_owner;date_decision;commentaire_owner\nREFUSE;2026-12-19;À vérifier\n'
+            registre.write_text(contenu, encoding='utf-8-sig')
+            resultat = subprocess.run(
+                [sys.executable, '-I', str(ROOT / 'pipelines/s6_steward_instruction.py'), str(ROOT), sortie],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(resultat.returncode, 0)
+            self.assertIn('Registre Owner renseigné', resultat.stderr)
+            self.assertEqual(registre.read_text(encoding='utf-8-sig'), contenu)
+
 
 if __name__ == '__main__':
     unittest.main()
