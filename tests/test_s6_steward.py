@@ -2,6 +2,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -45,9 +46,12 @@ class RecommandationExclus(unittest.TestCase):
 class Livrable(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        subprocess.run([sys.executable, '-I', str(ROOT / 'pipelines' / 's6_steward_instruction.py'), str(ROOT)],
-                       check=True, capture_output=True)
-        cls.d = json.loads((ROOT / 'reports' / 'S6_steward_instruction.json').read_text(encoding='utf-8'))
+        # Sortie dans un dossier temporaire : le test ne modifie aucun fichier versionné.
+        with tempfile.TemporaryDirectory() as sortie:
+            subprocess.run([sys.executable, '-I', str(ROOT / 'pipelines' / 's6_steward_instruction.py'),
+                            str(ROOT), sortie], check=True, capture_output=True)
+            cls.d = json.loads((Path(sortie) / 'reports' / 'S6_steward_instruction.json').read_text(encoding='utf-8'))
+        cls.versionne = json.loads((ROOT / 'reports' / 'S6_steward_instruction.json').read_text(encoding='utf-8'))
 
     def test_complet_377_et_23(self):
         c = self.d['controles']
@@ -55,6 +59,14 @@ class Livrable(unittest.TestCase):
         self.assertEqual(c['cli_exclus_instruits'], 377)
         self.assertEqual(c['consolidations_instruites'], 23)
         self.assertEqual(self.d['bilan']['exclus_377']['cli'], 377)
+
+    def test_rapport_versionne_a_jour(self):
+        for cle in ('entrees_sha256', 'bilan', 'controles', 'dossiers'):
+            self.assertEqual(self.d[cle], self.versionne[cle], cle)
+
+    def test_empreintes_entrees_versionnees(self):
+        nom = next(k for k in self.d['entrees_sha256'] if 'signatures_' in k)
+        self.assertIn(self.d['entrees_sha256'][nom], nom)
 
     def test_aucune_decision_ni_publication(self):
         self.assertFalse(self.d['publication_modifiee'])

@@ -4,7 +4,7 @@ Lecture seule : le script lit les rapports S4 déjà versionnés et ne touche ni
 à la base, ni à Gold, ni au CRM. Il produit une recommandation par groupe ;
 la décision appartient au Data Owner.
 
-Usage : python3 -I pipelines/s6_steward_instruction.py [racine_du_depot]
+Usage : python3 -I pipelines/s6_steward_instruction.py [racine_du_depot] [dossier_de_sortie]
 """
 import csv
 import glob
@@ -17,7 +17,8 @@ from datetime import date
 
 RACINE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 REP = os.path.join(RACINE, "reports")
-PREUVES = os.path.join(RACINE, "livrables", "preuves")
+SORTIE = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else RACINE
+PREUVES = os.path.join(SORTIE, "livrables", "preuves")
 VERSION = "S6_STEWARD_V1"
 
 IDENTITE_FORTE = {"date_naissance", "pays_iso", "nature_personne"}
@@ -34,8 +35,13 @@ LIBELLES = {
 
 
 def sha256(chemin):
+    """Empreinte du contenu versionné : fins de ligne normalisées (Windows/Linux)."""
     with open(chemin, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def relatif(chemin):
+    return os.path.relpath(chemin, RACINE).replace(os.sep, "/")
 
 
 def unique(motif):
@@ -79,7 +85,7 @@ def recommander_exclu(p):
     if conflits & IDENTITE_FORTE:
         noms = ", ".join(sorted(conflits & IDENTITE_FORTE))
         if partages:
-            return "A_ARBITRER", (f"Conflit sur {noms} mais contact valide partagé ({', '.join(partages)}) : "
+            return "A_ARBITRER", (f"Conflit sur {noms} mais contact valide partagé ({', '.join(sorted(partages))}) : "
                                   "faute de saisie ou deux personnes d'un même foyer ; pièce d'identité nécessaire.")
         return "SEPARATION_PROPOSEE", f"Conflit sur {noms} et aucun contact partagé."
     if conflits & LOCALISATION:
@@ -87,17 +93,17 @@ def recommander_exclu(p):
             return "SEPARATION_PROPOSEE", ("Adresse et contacts différents, aucun contact partagé : "
                                            "homonymes avec même date de naissance.")
         return "A_ARBITRER", ("Adresse différente sans preuve de déménagement"
-                              + (f" ; contact partagé ({', '.join(partages)})" if partages else " ; aucun contact comparable")
+                              + (f" ; contact partagé ({', '.join(sorted(partages))})" if partages else " ; aucun contact comparable")
                               + " : historique d'adresse nécessaire.")
     # Identité et adresse concordantes à partir d'ici.
     if partages and not (conflits & CONTACTS):
         reste = sorted(conflits)
         return "FUSION_PROPOSEE", ("Nom, prénom, date de naissance, CP et adresse identiques ; "
-                                   f"contact valide partagé ({', '.join(partages)})"
+                                   f"contact valide partagé ({', '.join(sorted(partages))})"
                                    + (f" ; écart limité à {', '.join(reste)} (libellé de commune à confirmer par le CP)" if reste else "")
                                    + ".")
     if partages:
-        return "A_ARBITRER", (f"Identité et adresse identiques, contact partagé ({', '.join(partages)}) "
+        return "A_ARBITRER", (f"Identité et adresse identiques, contact partagé ({', '.join(sorted(partages))}) "
                               f"mais autre contact divergent ({', '.join(sorted(conflits & CONTACTS))}).")
     return "A_ARBITRER", "Identité et adresse identiques mais aucun contact valide partagé pour confirmer."
 
@@ -107,10 +113,10 @@ def recommander_consolidation(p):
     if conflits & IDENTITE_FORTE:
         return "CONSOLIDATION_A_ARBITRER", "Conflit sur un attribut d'identité forte."
     if partages and not (conflits & CONTACTS):
-        return "CONSOLIDATION_CONFIRMEE", (f"Identité concordante et contact valide partagé ({', '.join(partages)}) ; "
+        return "CONSOLIDATION_CONFIRMEE", (f"Identité concordante et contact valide partagé ({', '.join(sorted(partages))}) ; "
                                            "écart d'adresse à corriger par la survie (D-15).")
     if partages:
-        return "CONSOLIDATION_A_ARBITRER", (f"Contact partagé ({', '.join(partages)}) mais autre contact divergent "
+        return "CONSOLIDATION_A_ARBITRER", (f"Contact partagé ({', '.join(sorted(partages))}) mais autre contact divergent "
                                             f"({', '.join(sorted(conflits & CONTACTS))}) et adresse différente.")
     return "CONSOLIDATION_A_ARBITRER", "Identité concordante mais adresse différente et aucun contact partagé."
 
@@ -240,7 +246,7 @@ def main():
         "role": "Data Steward (Firdaouss) ; décision : Data Owner (Ruth)",
         "statut": "INSTRUCTION_REALISEE_DECISIONS_OWNER_EN_ATTENTE",
         "publication_modifiee": False,
-        "entrees_sha256": {os.path.relpath(f, RACINE): sha256(f) for f in (f_res, f_sig, f_pai)},
+        "entrees_sha256": {relatif(f): sha256(f) for f in (f_res, f_sig, f_pai)},
         "criteres": {
             "identite_forte": sorted(IDENTITE_FORTE),
             "localisation": sorted(LOCALISATION),
@@ -265,7 +271,8 @@ def main():
     }
 
     os.makedirs(PREUVES, exist_ok=True)
-    f_json = os.path.join(REP, "S6_steward_instruction.json")
+    os.makedirs(os.path.join(SORTIE, "reports"), exist_ok=True)
+    f_json = os.path.join(SORTIE, "reports", "S6_steward_instruction.json")
     with open(f_json, "w", encoding="utf-8") as f:
         json.dump(sortie, f, ensure_ascii=False, indent=1)
 
@@ -284,7 +291,7 @@ def main():
 
     print(json.dumps({"controles": controles,
                       "bilan": {k: v["par_recommandation"] for k, v in bilan.items()},
-                      "fichiers": [os.path.relpath(f_json, RACINE), os.path.relpath(f_csv, RACINE)]},
+                      "fichiers": [f_json, f_csv]},
                      ensure_ascii=False, indent=1))
     if not controles["complet"]:
         raise SystemExit("Instruction incomplète : voir controles.")

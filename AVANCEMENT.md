@@ -41,4 +41,4 @@ Stories d'extension (facultatives) : US-05, US-08, US-20, US-26, US-33.
 
 Le rapprochement BAN de l’US-26 a été traité dans S4, mais la cible de 2 % d’adresses non rapprochées n’est pas atteinte : 7 997 adresses restent isolées. Les autres extensions ne sont pas terminées.
 
-Les réserves sur les identités restent à instruire : Firdaouss suit la revue des 23 consolidations et des 377 CLI exclus, avec arbitrage de Ruth pour les cas sans preuve. L’échéance du dossier est le 20/12/2026.
+Les réserves sur les identités sont instruites (19/12/2026) : `livrables/S6_data_steward_instruction.md`, `reports/S6_steward_instruction.json`, `pipelines/s6_steward_instruction.py`, `tests/test_s6_steward.py`. Pour les 377 CLI exclus : 109 dossiers en fusion proposée (218 CLI), 22 en séparation proposée (45 CLI), 57 à arbitrer (114 CLI). Pour les 23 consolidations : 15 confirmées, 8 à réexaminer. Ruth arbitre dans `livrables/preuves/S6_dossier_identites_Ruth.csv`. Les cas non acceptés restent hors publication et Iliana intègre les décisions au prochain contrôle.
