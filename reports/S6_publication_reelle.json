@@ -1,0 +1,351 @@
+{
+  "batch_id": "L-2026-10-01",
+  "certificat_id": "S6-ce8552482dd0fc1c2eaeb32914a",
+  "synthetique": false,
+  "publication": "CHARGEE",
+  "reconciliation": [
+    {
+      "table_gold": "client_unique",
+      "table_cible": "client",
+      "gold": {
+        "lignes": 120822,
+        "sha256": "cc1a3392839180190ddda888e7adb948255ad35149eb7b7dcbb5a14bd79d3a41",
+        "colonnes": [
+          "cli_id",
+          "nom_reference",
+          "date_naissance",
+          "cp",
+          "ville",
+          "pays_iso",
+          "telephone",
+          "email",
+          "nb_identifiants_source",
+          "statut_client",
+          "_batch_id",
+          "nature_personne",
+          "motif_revue"
+        ]
+      },
+      "cible": {
+        "lignes": 120822,
+        "sha256": "cc1a3392839180190ddda888e7adb948255ad35149eb7b7dcbb5a14bd79d3a41",
+        "colonnes": [
+          "cli_id",
+          "nom_reference",
+          "date_naissance",
+          "cp",
+          "ville",
+          "pays_iso",
+          "telephone",
+          "email",
+          "nb_identifiants_source",
+          "statut_client",
+          "_batch_id",
+          "nature_personne",
+          "motif_revue"
+        ]
+      },
+      "ecart": 0
+    },
+    {
+      "table_gold": "contrat_certifie",
+      "table_cible": "contrat",
+      "gold": {
+        "lignes": 96054,
+        "sha256": "31e6926fc21e0e2c2aaa6c5afb8e1b75ede7fd4a77621b3286abb5a35fe3d87c",
+        "colonnes": [
+          "contrat_id",
+          "cli_souscripteur",
+          "cli_assure",
+          "code_type",
+          "date_debut",
+          "date_fin",
+          "duree_garantie_mois",
+          "prime_annuelle",
+          "date_derniere_cotisation",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      },
+      "cible": {
+        "lignes": 96054,
+        "sha256": "31e6926fc21e0e2c2aaa6c5afb8e1b75ede7fd4a77621b3286abb5a35fe3d87c",
+        "colonnes": [
+          "contrat_id",
+          "cli_souscripteur",
+          "cli_assure",
+          "code_type",
+          "date_debut",
+          "date_fin",
+          "duree_garantie_mois",
+          "prime_annuelle",
+          "date_derniere_cotisation",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      },
+      "ecart": 0
+    },
+    {
+      "table_gold": "sinistre_certifie",
+      "table_cible": "sinistre",
+      "gold": {
+        "lignes": 89054,
+        "sha256": "f237d604926fc4bbe4f2415fe361a659fcc47d2ba5d7bd7ea0cf45dbb6e47f7a",
+        "colonnes": [
+          "sinistre_id",
+          "contrat_id",
+          "date_survenance",
+          "date_declaration",
+          "type_sinistre",
+          "montant_estime",
+          "adresse_sinistre",
+          "cp_sinistre",
+          "ville_sinistre",
+          "id_ban",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      },
+      "cible": {
+        "lignes": 89054,
+        "sha256": "f237d604926fc4bbe4f2415fe361a659fcc47d2ba5d7bd7ea0cf45dbb6e47f7a",
+        "colonnes": [
+          "sinistre_id",
+          "contrat_id",
+          "date_survenance",
+          "date_declaration",
+          "type_sinistre",
+          "montant_estime",
+          "adresse_sinistre",
+          "cp_sinistre",
+          "ville_sinistre",
+          "id_ban",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      },
+      "ecart": 0
+    }
+  ],
+  "cible_avant": {
+    "client": {
+      "lignes": 120673,
+      "sha256": "b1e83124dafb52a5da8906b5954d46d8b082ddd87d69e030baf2a439d2ca750a",
+      "colonnes": [
+        "cli_id",
+        "nom_reference",
+        "date_naissance",
+        "cp",
+        "ville",
+        "pays_iso",
+        "telephone",
+        "email",
+        "nb_identifiants_source",
+        "statut_client",
+        "_batch_id",
+        "nature_personne",
+        "motif_revue"
+      ]
+    },
+    "contrat": {
+      "lignes": 95822,
+      "sha256": "7d784b055187f3ec20eb3d94785f9deeece8d715f79a5d19e9aafc62b3001c12",
+      "colonnes": [
+        "contrat_id",
+        "cli_souscripteur",
+        "cli_assure",
+        "code_type",
+        "date_debut",
+        "date_fin",
+        "duree_garantie_mois",
+        "prime_annuelle",
+        "date_derniere_cotisation",
+        "silver_row_id",
+        "bronze_row_id",
+        "_batch_id"
+      ]
+    },
+    "sinistre": {
+      "lignes": 88824,
+      "sha256": "fde4c59ef4686ae5ebd82e040f0985fcb97888a74cf3688c395d3a4bca813675",
+      "colonnes": [
+        "sinistre_id",
+        "contrat_id",
+        "date_survenance",
+        "date_declaration",
+        "type_sinistre",
+        "montant_estime",
+        "adresse_sinistre",
+        "cp_sinistre",
+        "ville_sinistre",
+        "id_ban",
+        "silver_row_id",
+        "bronze_row_id",
+        "_batch_id"
+      ]
+    }
+  },
+  "tout_ou_rien": true,
+  "empreinte_gold": "ae728f3b5b413d683c79b0cbf52de98caf4301224ccb69704bd4de6222ec2c62",
+  "publication_id": "af10adca115446149972656ab5afbd4d",
+  "reconciliation_apres_commit": [
+    {
+      "table_gold": "client_unique",
+      "table_cible": "client",
+      "gold": {
+        "lignes": 120822,
+        "sha256": "cc1a3392839180190ddda888e7adb948255ad35149eb7b7dcbb5a14bd79d3a41",
+        "colonnes": [
+          "cli_id",
+          "nom_reference",
+          "date_naissance",
+          "cp",
+          "ville",
+          "pays_iso",
+          "telephone",
+          "email",
+          "nb_identifiants_source",
+          "statut_client",
+          "_batch_id",
+          "nature_personne",
+          "motif_revue"
+        ]
+      },
+      "cible": {
+        "lignes": 120822,
+        "sha256": "cc1a3392839180190ddda888e7adb948255ad35149eb7b7dcbb5a14bd79d3a41",
+        "colonnes": [
+          "cli_id",
+          "nom_reference",
+          "date_naissance",
+          "cp",
+          "ville",
+          "pays_iso",
+          "telephone",
+          "email",
+          "nb_identifiants_source",
+          "statut_client",
+          "_batch_id",
+          "nature_personne",
+          "motif_revue"
+        ]
+      },
+      "ecart": 0
+    },
+    {
+      "table_gold": "contrat_certifie",
+      "table_cible": "contrat",
+      "gold": {
+        "lignes": 96054,
+        "sha256": "31e6926fc21e0e2c2aaa6c5afb8e1b75ede7fd4a77621b3286abb5a35fe3d87c",
+        "colonnes": [
+          "contrat_id",
+          "cli_souscripteur",
+          "cli_assure",
+          "code_type",
+          "date_debut",
+          "date_fin",
+          "duree_garantie_mois",
+          "prime_annuelle",
+          "date_derniere_cotisation",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      },
+      "cible": {
+        "lignes": 96054,
+        "sha256": "31e6926fc21e0e2c2aaa6c5afb8e1b75ede7fd4a77621b3286abb5a35fe3d87c",
+        "colonnes": [
+          "contrat_id",
+          "cli_souscripteur",
+          "cli_assure",
+          "code_type",
+          "date_debut",
+          "date_fin",
+          "duree_garantie_mois",
+          "prime_annuelle",
+          "date_derniere_cotisation",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      },
+      "ecart": 0
+    },
+    {
+      "table_gold": "sinistre_certifie",
+      "table_cible": "sinistre",
+      "gold": {
+        "lignes": 89054,
+        "sha256": "f237d604926fc4bbe4f2415fe361a659fcc47d2ba5d7bd7ea0cf45dbb6e47f7a",
+        "colonnes": [
+          "sinistre_id",
+          "contrat_id",
+          "date_survenance",
+          "date_declaration",
+          "type_sinistre",
+          "montant_estime",
+          "adresse_sinistre",
+          "cp_sinistre",
+          "ville_sinistre",
+          "id_ban",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      },
+      "cible": {
+        "lignes": 89054,
+        "sha256": "f237d604926fc4bbe4f2415fe361a659fcc47d2ba5d7bd7ea0cf45dbb6e47f7a",
+        "colonnes": [
+          "sinistre_id",
+          "contrat_id",
+          "date_survenance",
+          "date_declaration",
+          "type_sinistre",
+          "montant_estime",
+          "adresse_sinistre",
+          "cp_sinistre",
+          "ville_sinistre",
+          "id_ban",
+          "silver_row_id",
+          "bronze_row_id",
+          "_batch_id"
+        ]
+      },
+      "ecart": 0
+    }
+  ],
+  "integrite_cible": {
+    "souscripteur": 0,
+    "assure": 0,
+    "contrat_sinistre": 0
+  },
+  "historique_rq025": [
+    {
+      "id": 687,
+      "table_cible": "client",
+      "nb_testees": 120822,
+      "nb_echecs": 0
+    },
+    {
+      "id": 688,
+      "table_cible": "contrat",
+      "nb_testees": 96054,
+      "nb_echecs": 0
+    },
+    {
+      "id": 689,
+      "table_cible": "sinistre",
+      "nb_testees": 89054,
+      "nb_echecs": 0
+    }
+  ],
+  "verifie_le": "2026-12-19T15:09:57.818894+00:00"
+}
