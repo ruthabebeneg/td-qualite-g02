@@ -26,7 +26,7 @@ Les preuves comparées sont celles que S4 a calculées sur les valeurs réelles 
 
 Une consolidation est **confirmée** si l'identité concorde et qu'au moins un contact valide est partagé sans contact divergent. Sinon, elle est **à réexaminer**.
 
-Commande de rejeu : `python3 -I pipelines/s6_steward_instruction.py` · tests : `python3 -m unittest tests.test_s6_steward`
+Commande de rejeu dans un dossier de sortie distinct pour préserver les décisions Owner : `python3 -I pipelines/s6_steward_instruction.py . "$(mktemp -d)"` · tests : `python3 -m unittest tests.test_s6_steward`
 
 ## 3. Résultats : 377 CLI exclus
 
@@ -90,3 +90,5 @@ Ces 23 CLI sont déjà dans le CRM. Défaire une consolidation impose un nouveau
 - `reports/S6_steward_instruction.json` : 211 dossiers, contrôles de complétude, empreintes des entrées, critères et limites
 - `livrables/preuves/S6_dossier_identites_Ruth.csv` : une ligne par dossier, avec les colonnes de décision à remplir
 - `tests/test_s6_steward.py` : 9 tests (règles et complétude)
+
+Arbitrage du 19/12/2026 sur les 377 CLI exclus : voir les décisions D-28 à D-31 dans le [journal des décisions](JOURNAL_DECISIONS.md) et les trois colonnes Owner du [registre](preuves/S6_dossier_identites_Ruth.csv). Le JSON conserve les propositions initiales du Steward.
